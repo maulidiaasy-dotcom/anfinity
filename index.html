@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Momen Kita — Ruang Kenangan Berdua</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090708',
+            charcoal: '#120C0E',
+            velvet: '#1B1115',
+            maroon: {
+              950: '#1A050A',
+              900: '#2E0912',
+              800: '#4A0E1C',
+              700: '#6B1328',
+              600: '#8E1935',
+              500: '#B02244',
+            },
+            blush: '#E8B4BC',
+            rose: '#C97A88',
+            cream: '#F6ECEE',
+            muted: '#A89499'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 0 35px rgba(142, 25, 53, 0.28)',
+            card: '0 20px 50px rgba(0, 0, 0, 0.55)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090708;
+      color: #F6ECEE;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-literary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient maroon & velvet radial backdrop */
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(142, 25, 53, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(74, 14, 28, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(107, 19, 40, 0.16), transparent 55%),
+        #090708;
+    }
+
+    /* Glassmorphism maroon dark panels */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(27, 17, 21, 0.84), rgba(14, 9, 11, 0.92));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(201, 122, 136, 0.16);
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(232, 180, 188, 0.34);
+    }
+
+    /* Floating hearts animation */
+    #hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(176, 34, 68, 0.35);
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 8px rgba(176, 34, 68, 0.25));
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(18px) rotate(12deg) scale(1);
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-16px) rotate(-10deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* Vinyl spin animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: spinSlow 10s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Wax seal & letter unfold */
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #b82548, #5c0d20 75%, #2d050e 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 210, 220, 0.35);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090708;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A0E1C;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8E1935;
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen selection:bg-maroon-600 selection:text-cream">
+
+  <!-- Floating Hearts Layer -->
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-blush/10 bg-obsidian/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-maroon-800/70 border border-blush/25 text-blush text-sm transition group-hover:scale-105">♥</span>
+        <span class="font-literary text-xl sm:text-2xl italic tracking-wide text-cream">
+          Momen <span class="text-blush">Kita</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-muted">
+        <a href="#story" class="hover:text-blush transition">Cerita</a>
+        <a href="#gallery" class="hover:text-blush transition">Album Foto</a>
+        <a href="#music" class="hover:text-blush transition">Album Musik</a>
+        <a href="#letter" class="hover:text-blush transition">Surat Cinta</a>
+        <a href="#capsules" class="hover:text-blush transition">Kapsul Waktu</a>
+        <a href="#bucket" class="hover:text-blush transition">Bucket List</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-hearts" title="Toggle Animasi Hati" class="rounded-full border border-blush/20 bg-velvet/80 px-3 py-1.5 text-xs text-blush hover:border-blush/50 transition">
+          ♥ <span id="hearts-status-label">Hati Aktif</span>
+        </button>
+        <button id="btn-open-nickname" class="rounded-full bg-gradient-to-r from-maroon-700 to-maroon-600 px-3.5 py-1.5 text-xs font-medium text-cream shadow-glow hover:from-maroon-600 hover:to-maroon-500 transition cursor-pointer">
+          ✦ Atur Panggilan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24 text-center">
+    <div class="inline-flex items-center gap-2 rounded-full border border-blush/20 bg-maroon-950/70 px-4 py-1.5 text-xs tracking-[0.2em] uppercase text-blush mb-6">
+      <span>Arsip Rasa &amp; Waktu</span>
+      <span>•</span>
+      <span id="hero-couple-badge">Aku &amp; Kamu</span>
+    </div>
+
+    <h1 class="font-literary text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] text-cream tracking-tight">
+      Di antara bising dunia,
+      <span class="block italic text-blush font-normal mt-1">kamu selalu jadi plot twist paling bikin tenang.</span>
+    </h1>
+
+    <p class="mx-auto mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-muted">
+      Ruang kecil bernuansa hitam dan maroon buat nyimpen hal-hal receh yang nggak sengaja jadi berharga—dari obrolan larut malam, tawa yang kelepasan, sampai rencana-rencana masa depan yang pelan-pelan kita kejar bareng, <span class="nickname-target text-blush font-medium">Sayang</span>.
+    </p>
+
+    <!-- Nickname Notice Banner (can be customized anytime) -->
+    <div id="nickname-tip" class="mx-auto mt-6 max-w-xl rounded-2xl border border-blush/15 bg-velvet/75 px-4 py-3 text-xs text-muted flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>
+        Panggilan berdua belum diatur khusus — sekarang pakai <strong class="nickname-target text-blush">Sayang</strong>. Mau ganti ke panggilan khas kalian?
+      </span>
+      <button id="btn-tip-customize" class="shrink-0 rounded-full border border-blush/30 bg-maroon-900/60 px-3 py-1 text-blush hover:bg-maroon-800/70 transition cursor-pointer">
+        Pilih Panggilan
+      </button>
+    </div>
+
+    <!-- Real-Time Relationship Counter -->
+    <div class="mt-10 sm:mt-12 glass-panel rounded-3xl p-6 sm:p-8 shadow-card max-w-3xl mx-auto">
+      <p class="text-xs uppercase tracking-[0.22em] text-blush/90 mb-1">Sudah Berjalan Bareng Sejak</p>
+      <p id="start-date-display" class="font-literary italic text-xl sm:text-2xl text-cream mb-6">14 Februari 2025</p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-obsidian/80 border border-blush/10 p-4">
+          <div id="cnt-days" class="font-literary text-3xl sm:text-5xl font-semibold text-blush">000</div>
+          <div class="mt-1 text-[11px] uppercase tracking-[0.2em] text-muted">Hari</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian/80 border border-blush/10 p-4">
+          <div id="cnt-hours" class="font-literary text-3xl sm:text-5xl font-semibold text-cream">00</div>
+          <div class="mt-1 text-[11px] uppercase tracking-[0.2em] text-muted">Jam</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian/80 border border-blush/10 p-4">
+          <div id="cnt-minutes" class="font-literary text-3xl sm:text-5xl font-semibold text-blush">00</div>
+          <div class="mt-1 text-[11px] uppercase tracking-[0.2em] text-muted">Menit</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian/80 border border-blush/10 p-4">
+          <div id="cnt-seconds" class="font-literary text-3xl sm:text-5xl font-semibold text-cream">00</div>
+          <div class="mt-1 text-[11px] uppercase tracking-[0.2em] text-muted">Detik</div>
+        </div>
+      </div>
+
+      <p id="counter-poetic-line" class="mt-5 font-literary italic text-base sm:text-lg text-blush/90">
+        "Nggak kerasa waktu jalan secepat itu kalau isinya selalu ada kamu."
+      </p>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href="#letter" class="rounded-full bg-gradient-to-r from-maroon-700 to-maroon-600 px-6 py-2.5 text-sm font-medium text-cream shadow-glow hover:from-maroon-600 hover:to-maroon-500 transition">
+        Buka Surat Cinta
+      </a>
+      <a href="#gallery" class="rounded-full border border-blush/25 bg-velvet/80 px-6 py-2.5 text-sm font-medium text-blush hover:border-blush/50 transition">
+        Lihat Album Foto
+      </a>
+      <a href="#music" class="rounded-full border border-blush/25 bg-velvet/80 px-6 py-2.5 text-sm font-medium text-cream hover:border-blush/50 transition">
+        Putar Playlist Kita
+      </a>
+    </div>
+  </section>
+
+  <!-- Timeline / Story Section -->
+  <section id="story" class="relative z-10 mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.22em] text-blush">Babak Demi Babak</span>
+        <h2 class="font-literary text-3xl sm:text-5xl font-semibold text-cream mt-1">
+          Jejak Cerita <span class="italic text-blush font-normal">Kita</span>
+        </h2>
+      </div>
+      <p class="max-w-md text-xs sm:text-sm text-muted">
+        Potongan fase yang bikin aku yakin: ketemu <span class="nickname-target text-blush">Sayang</span> bukan kebetulan yang biasa aja.
+      </p>
+    </div>
+
+    <div id="timeline-list" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Photo Album Section -->
+  <section id="gallery" class="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs uppercase tracking-[0.22em] text-blush">Visual &amp; Kenangan</span>
+        <h2 class="font-literary text-3xl sm:text-5xl font-semibold text-cream mt-1">
+          Album <span class="italic text-blush font-normal">Foto Kita</span>
+        </h2>
+      </div>
+      <button id="btn-add-photo" class="self-start sm:self-auto inline-flex items-center gap-2 rounded-full border border-blush/30 bg-maroon-900/70 px-4 py-2 text-xs sm:text-sm font-medium text-blush hover:bg-maroon-800/80 transition cursor-pointer">
+        <span>＋</span>
+        <span>Tambah Foto Baru</span>
+      </button>
+    </div>
+
+    <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Music Album / Player Section -->
+  <section id="music" class="relative z-10 mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <div class="mb-8">
+      <span class="text-xs uppercase tracking-[0.22em] text-blush">Soundtrack Hati</span>
+      <h2 class="font-literary text-3xl sm:text-5xl font-semibold text-cream mt-1">
+        Album <span class="italic text-blush font-normal">Musik Kita</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-muted mt-2 max-w-2xl">
+        Lagu-lagu yang rasanya pas diputar pas lagi jalan sore, *scroll* foto lama, atau sekadar mikirin <span class="nickname-target text-blush">Sayang</span> sebelum tidur. (Dilengkapi nada *ambient* bawaan kalau belum pasang file MP3 sendiri).
+      </p>
+    </div>
+
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Vinyl Disc -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div class="relative flex h-52 w-52 sm:h-60 sm:w-60 items-center justify-center rounded-full bg-gradient-to-tr from-obsidian via-maroon-950 to-charcoal border-4 border-maroon-800/60 shadow-glow vinyl-spin vinyl-paused" id="vinyl-disc">
+          <div class="absolute inset-4 rounded-full border border-blush/15"></div>
+          <div class="absolute inset-9 rounded-full border border-blush/10"></div>
+          <div class="absolute inset-14 rounded-full border border-blush/15"></div>
+          <div class="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-gradient-to-br from-maroon-700 to-maroon-950 border border-blush/30 text-center px-2">
+            <span class="text-blush text-lg leading-none">♥</span>
+            <span class="text-[10px] uppercase tracking-widest text-cream/90 mt-1 truncate w-full" id="vinyl-label">Momen Kita</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="mt-6 flex items-center gap-4">
+          <button id="btn-prev-track" aria-label="Lagu Sebelumnya" class="flex h-11 w-11 items-center justify-center rounded-full border border-blush/20 bg-obsidian/80 text-blush hover:border-blush/50 transition cursor-pointer">
+            ⏮
+          </button>
+          <button id="btn-play-pause" aria-label="Putar atau Jeda" class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-maroon-700 to-maroon-600 text-cream text-lg shadow-glow hover:from-maroon-600 hover:to-maroon-500 transition cursor-pointer">
+            ▶
+          </button>
+          <button id="btn-next-track" aria-label="Lagu Berikutnya" class="flex h-11 w-11 items-center justify-center rounded-full border border-blush/20 bg-obsidian/80 text-blush hover:border-blush/50 transition cursor-pointer">
+            ⏭
+          </button>
+        </div>
+        <p id="audio-mode-note" class="mt-3 text-[11px] text-muted text-center">
+          Mode: Ambient Synth Lembut (siap diputar langsung)
+        </p>
+      </div>
+
+      <!-- Playlist -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="border-b border-blush/10 pb-4">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-blush">Sedang Dipilih</span>
+          <h3 id="current-track-title" class="font-literary text-2xl sm:text-3xl text-cream mt-0.5">Midnight Velvet</h3>
+          <p id="current-track-artist" class="text-xs sm:text-sm text-muted">Buat malam yang pelan tapi hangat</p>
+          <p id="current-track-quote" class="font-literary italic text-base text-blush/90 mt-2">
+            "Beberapa lagu baru terasa maknanya sejak ada kamu di kepala."
+          </p>
+        </div>
+
+        <div id="playlist-container" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Love Letter Section -->
+  <section id="letter" class="relative z-10 mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <div class="text-center mb-8">
+      <span class="text-xs uppercase tracking-[0.22em] text-blush">Catatan Paling Jujur</span>
+      <h2 class="font-literary text-3xl sm:text-5xl font-semibold text-cream mt-1">
+        Surat Cinta <span class="italic text-blush font-normal">Buat <span class="nickname-target">Sayang</span></span>
+      </h2>
+    </div>
+
+    <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-card relative overflow-hidden">
+      <!-- Sealed state -->
+      <div id="letter-sealed-view" class="py-8 text-center flex flex-col items-center">
+        <button id="btn-break-seal" class="wax-seal group flex h-24 w-24 items-center justify-center rounded-full text-cream border-2 border-blush/40 hover:scale-105 transition cursor-pointer mb-5">
+          <span class="font-literary text-3xl italic">♥</span>
+        </button>
+        <p class="font-literary italic text-2xl text-cream">Surat ini masih tersegel lilin maroon</p>
+        <p class="text-xs sm:text-sm text-muted mt-2 max-w-md">
+          Klik segel hati di atas kalau <span class="nickname-target text-blush">Sayang</span> lagi punya waktu tenang buat baca isi kepala aku.
+        </p>
+      </div>
+
+      <!-- Unsealed letter content -->
+      <div id="letter-open-view" class="hidden space-y-5">
+        <div class="flex items-center justify-between border-b border-blush/15 pb-4">
+          <span class="font-literary italic text-xl text-blush">Untuk <span class="nickname-target">Sayang</span>,</span>
+          <button id="btn-reseal-letter" class="text-xs uppercase tracking-widest text-muted hover:text-blush transition cursor-pointer">
+            Tutup Segel ↺
+          </button>
+        </div>
+
+        <div id="letter-paragraphs" class="space-y-4 font-literary text-xl sm:text-2xl leading-relaxed text-cream/95">
+          <!-- Populated & dynamically updated with nickname -->
+        </div>
+
+        <div class="pt-4 border-t border-blush/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs text-muted">Ditulis dengan sepenuh hati, tanpa buru-buru.</span>
+          <span class="font-literary italic text-xl text-blush">— Dari yang selalu milih kamu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open When Time Capsules -->
+  <section id="capsules" class="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="mb-8">
+      <span class="text-xs uppercase tracking-[0.22em] text-blush">Pesan Cadangan</span>
+      <h2 class="font-literary text-3xl sm:text-5xl font-semibold text-cream mt-1">
+        Kapsul Waktu <span class="italic text-blush font-normal">"Buka Pas Lagi..."</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-muted mt-2">
+        Pilih kondisi yang lagi <span class="nickname-target text-blush">Sayang</span> rasain sekarang.
+      </p>
+    </div>
+
+    <div id="capsules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Bucket List Section -->
+  <section id="bucket" class="relative z-10 mx-auto max-w-4xl px-4 py-14 sm:px-6 pb-24">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-card">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-blush">Rencana Ke Depan</span>
+          <h2 class="font-literary text-3xl sm:text-4xl font-semibold text-cream mt-1">
+            Bucket List <span class="italic text-blush font-normal">Kita</span>
+          </h2>
+        </div>
+        <span id="bucket-progress-text" class="text-xs font-medium text-blush bg-maroon-950/80 border border-blush/20 rounded-full px-3.5 py-1.5">
+          0 / 0 Terwujud
+        </span>
+      </div>
+
+      <form id="bucket-form" class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input
+          id="bucket-input"
+          type="text"
+          placeholder="Tambah rencana seru bareng, misal: nonton konser atau piknik sore..."
+          class="flex-1 rounded-2xl bg-obsidian/90 border border-blush/20 px-4 py-3 text-sm text-cream placeholder:text-muted/60 focus:border-blush focus:outline-none"
+        />
+        <button type="submit" class="rounded-2xl bg-gradient-to-r from-maroon-700 to-maroon-600 px-5 py-3 text-sm font-medium text-cream hover:from-maroon-600 hover:to-maroon-500 transition cursor-pointer">
+          ＋ Tambah
+        </button>
+      </form>
+
+      <ul id="bucket-list" class="space-y-2.5">
+        <!-- Populated by JS -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-blush/10 bg-obsidian/90 py-8 text-center text-xs text-muted">
+    <p class="font-literary italic text-lg text-blush mb-1">Hitam, maroon, dan segala hal tentang kita.</p>
+    <p>Disimpan lokal di browser kalian • <span id="footer-couple-name">Momen Kita</span></p>
+  </footer>
+
+  <!-- Modal: Nickname & Start Date Settings -->
+  <div id="modal-nickname" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-literary text-2xl sm:text-3xl text-cream">Atur Panggilan &amp; Tanggal</h3>
+        <button id="btn-close-nickname" class="text-muted hover:text-cream text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-5">
+        Nama panggilan belum dikunci—pakai panggilan yang paling nyaman buat kalian berdua. Perubahan langsung diterapkan ke seluruh halaman.
+      </p>
+
+      <form id="form-nickname" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Panggilan Buat Dia (Kamu)</label>
+          <input id="input-partner-nick" type="text" required placeholder="Contoh: Sayang, Beb, Ay, Kak, atau nama panggilan unik" class="w-full rounded-xl bg-obsidian border border-blush/20 px-3.5 py-2.5 text-sm text-cream focus:border-blush focus:outline-none" />
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" data-preset="Sayang" class="preset-nick rounded-full border border-blush/20 px-2.5 py-0.5 text-[11px] text-muted hover:text-blush cursor-pointer">Sayang</button>
+            <button type="button" data-preset="Beb" class="preset-nick rounded-full border border-blush/20 px-2.5 py-0.5 text-[11px] text-muted hover:text-blush cursor-pointer">Beb</button>
+            <button type="button" data-preset="Ay" class="preset-nick rounded-full border border-blush/20 px-2.5 py-0.5 text-[11px] text-muted hover:text-blush cursor-pointer">Ay</button>
+            <button type="button" data-preset="Kesayangan" class="preset-nick rounded-full border border-blush/20 px-2.5 py-0.5 text-[11px] text-muted hover:text-blush cursor-pointer">Kesayangan</button>
+            <button type="button" data-preset="Paling Berarti" class="preset-nick rounded-full border border-blush/20 px-2.5 py-0.5 text-[11px] text-muted hover:text-blush cursor-pointer">Paling Berarti</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Panggilan Buat Kamu (Aku)</label>
+          <input id="input-self-nick" type="text" placeholder="Contoh: Aku, Mas, Dek, atau nama panggilanmu" class="w-full rounded-xl bg-obsidian border border-blush/20 px-3.5 py-2.5 text-sm text-cream focus:border-blush focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Tanggal Mulai Jadian / Bareng</label>
+          <input id="input-start-date" type="date" required class="w-full rounded-xl bg-obsidian border border-blush/20 px-3.5 py-2.5 text-sm text-cream focus:border-blush focus:outline-none" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" id="btn-cancel-nickname" class="rounded-xl border border-blush/20 px-4 py-2 text-xs text-muted hover:text-cream cursor-pointer">Batal</button>
+          <button type="submit" class="rounded-xl bg-gradient-to-r from-maroon-700 to-maroon-600 px-5 py-2 text-xs font-medium text-cream hover:from-maroon-600 hover:to-maroon-500 cursor-pointer">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Photo -->
+  <div id="modal-add-photo" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-literary text-2xl sm:text-3xl text-cream">Tambah Kenangan Foto</h3>
+        <button id="btn-close-photo" class="text-muted hover:text-cream text-lg cursor-pointer">✕</button>
+      </div>
+
+      <form id="form-add-photo" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Pilih File Foto</label>
+          <input id="input-photo-file" type="file" accept="image/*" required class="w-full rounded-xl bg-obsidian border border-blush/20 px-3 py-2 text-xs text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-maroon-700 file:px-3 file:py-1.5 file:text-xs file:text-cream hover:file:bg-maroon-600" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Judul Momen</label>
+          <input id="input-photo-title" type="text" required placeholder="Contoh: Kopi Sore di Sudut Kota" class="w-full rounded-xl bg-obsidian border border-blush/20 px-3.5 py-2 text-sm text-cream focus:border-blush focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Tanggal / Waktu</label>
+          <input id="input-photo-date" type="text" placeholder="Contoh: Mei 2025" class="w-full rounded-xl bg-obsidian border border-blush/20 px-3.5 py-2 text-sm text-cream focus:border-blush focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-blush mb-1.5">Caption Puitis Singkat</label>
+          <textarea id="input-photo-caption" rows="2" required placeholder="Tulis satu kalimat yang ngingetin rasanya momen ini..." class="w-full rounded-xl bg-obsidian border border-blush/20 px-3.5 py-2 text-sm text-cream focus:border-blush focus:outline-none"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" id="btn-cancel-photo" class="rounded-xl border border-blush/20 px-4 py-2 text-xs text-muted hover:text-cream cursor-pointer">Batal</button>
+          <button type="submit" class="rounded-xl bg-gradient-to-r from-maroon-700 to-maroon-600 px-5 py-2 text-xs font-medium text-cream hover:from-maroon-600 hover:to-maroon-500 cursor-pointer">Simpan ke Album</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Lightbox Photo Viewer -->
+  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="relative max-w-3xl w-full rounded-3xl overflow-hidden glass-panel shadow-card">
+      <button id="btn-close-lightbox" class="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-obsidian/80 border border-blush/25 text-cream hover:bg-maroon-800 cursor-pointer">✕</button>
+      <div class="max-h-[70vh] overflow-hidden bg-black flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-full object-contain" />
+      </div>
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 id="lightbox-title" class="font-literary text-2xl sm:text-3xl text-cream"></h4>
+          <span id="lightbox-date" class="text-xs uppercase tracking-widest text-blush"></span>
+        </div>
+        <p id="lightbox-caption" class="mt-2 font-literary italic text-lg sm:text-xl text-blush/90"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Capsule Reader -->
+  <div id="modal-capsule" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-card">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-blush">Kapsul Waktu Terbuka</span>
+          <h3 id="capsule-modal-title" class="font-literary text-2xl sm:text-3xl text-cream mt-1"></h3>
+        </div>
+        <button id="btn-close-capsule" class="text-muted hover:text-cream text-lg cursor-pointer">✕</button>
+      </div>
+      <p id="capsule-modal-body" class="font-literary text-xl sm:text-2xl leading-relaxed text-cream/95"></p>
+      <div class="mt-6 pt-4 border-t border-blush/10 flex justify-end">
+        <button id="btn-done-capsule" class="rounded-xl bg-maroon-700/80 border border-blush/25 px-4 py-2 text-xs font-medium text-cream hover:bg-maroon-600 cursor-pointer">
+          Simpan Pelukannya ♥
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- State & Storage ---
+    const STORAGE_KEY = 'momen_kita_state_v1';
+
+    const defaultState = {
+      partnerNickname: 'Sayang',
+      selfNickname: 'Aku',
+      nicknameCustomized: false,
+      startDate: '2025-02-14',
+      heartsEnabled: true,
+      letterOpen: false,
+      photos: [
+        {
+          id: 'p1',
+          title: 'Lampu Kota & Obrolan Panjang',
+          date: 'Malam yang Tenang',
+          caption: 'Nggak ada agenda khusus, cuma jalan pelan dan ngomongin hal-hal yang sering bikin kita ketawa sendiri.',
+          gradient: 'from-maroon-900 via-velvet to-obsidian',
+          badge: 'Momen #01'
+        },
+        {
+          id: 'p2',
+          title: 'Secangkir Hangat & Tatapan Singkat',
+          date: 'Sore Menjelang Senja',
+          caption: 'Langitnya emang bagus, tapi fokusnya selalu gampang banget kealihan ke kamu.',
+          gradient: 'from-maroon-800 via-maroon-950 to-charcoal',
+          badge: 'Momen #02'
+        },
+        {
+          id: 'p3',
+          title: 'Versi Terbaik di Hari Biasa',
+          date: 'Hari Tanpa Alasan',
+          caption: 'Bukti kalau hari yang kelihatannya biasa aja bisa berubah jadi favorit cuma karena ditemenin.',
+          gradient: 'from-velvet via-maroon-900 to-obsidian',
+          badge: 'Momen #03'
+        }
+      ],
+      tracks: [
+        {
+          id: 't1',
+          title: 'Velvet After Midnight',
+          artist: 'Ambient Lo-Fi • Nuansa Maroon',
+          quote: 'Tenang, pelan, dan pas buat nemenin pikiran yang lagi nggak buru-buru.',
+          notes: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63]
+        },
+        {
+          id: 't2',
+          title: 'Soft Gravity',
+          artist: 'Warm Keys • Ruang Berdua',
+          quote: 'Rasanya selalu ada tarikan halus yang bikin pengen balik lagi ke obrolan kita.',
+          notes: [220.00, 261.63, 329.63, 440.00, 329.63, 261.63]
+        },
+        {
+          id: 't3',
+          title: 'Golden Hour in Black',
+          artist: 'Slow Synth • Sore ke Malam',
+          quote: 'Gelap di luar, tapi di dalam tetap kerasa hangatnya.',
+          notes: [293.66, 369.99, 440.00, 587.33, 440.00, 369.99]
+        }
+      ],
+      capsules: [
+        {
+          id: 'c1',
+          tag: 'Buka pas lagi...',
+          title: 'Kangen Berat',
+          bodyTemplate: 'Kalau {partner} lagi kangen banget, tarik napas sebentar ya. Jarak emang kadang nyebelin, tapi rasa {self} ke {partner} nggak pernah ikut ngejauh. Tungguin waktunya ketemu lagi—kita bikin momen yang lebih seru.'
+        },
+        {
+          id: 'c2',
+          tag: 'Buka pas lagi...',
+          title: 'Overthinking Sendiri',
+          bodyTemplate: 'Hei {partner}, jangan bikin skenario aneh-aneh di kepala sendirian. Kalau ada yang bikin {partner} ragu atau kepikiran, cerita aja ke {self}. Kita beresin pelan-pelan, nggak usah ditanggung sendiri.'
+        },
+        {
+          id: 'c3',
+          tag: 'Buka pas lagi...',
+          title: 'Capek & Bad Mood',
+          bodyTemplate: 'Hari ini berat ya buat {partner}? Nggak apa-apa kalau mau diam dulu atau ngeluh sepuasnya. {self} di sini bukan buat ngasih ceramah, cuma buat nemenin dan mastiin {partner} nggak sendirian.'
+        },
+        {
+          id: 'c4',
+          tag: 'Buka pas lagi...',
+          title: 'Butuh Pengingat Manis',
+          bodyTemplate: 'Sekadar ngabarin lewat tulisan: {partner} udah berusaha sejauh ini, dan itu keren banget. Makasih ya udah hadir dan bikin hari-hari {self} jauh lebih hidup.'
+        }
+      ],
+      bucketList: [
+        { id: 'b1', text: 'Foto box estetik dengan outfit nuansa hitam & maroon', done: false },
+        { id: 'b2', text: 'Road trip sore sambil muter playlist favorit berdua', done: false },
+        { id: 'b3', text: 'Masak atau jajan kuliner malam terus review jujur bareng', done: false },
+        { id: 'b4', text: 'Nulis surat versi tahun depan dan buka bareng nanti', done: false }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          photos: Array.isArray(parsed.photos) && parsed.photos.length ? parsed.photos : structuredClone(defaultState.photos),
+          tracks: Array.isArray(parsed.tracks) && parsed.tracks.length ? parsed.tracks : structuredClone(defaultState.tracks),
+          capsules: Array.isArray(parsed.capsules) && parsed.capsules.length ? parsed.capsules : structuredClone(defaultState.capsules),
+          bucketList: Array.isArray(parsed.bucketList) ? parsed.bucketList : structuredClone(defaultState.bucketList)
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors (e.g., large uploaded base64 image)
+      }
+    }
+
+    function formatText(template) {
+      return template
+        .replaceAll('{partner}', state.partnerNickname || 'Sayang')
+        .replaceAll('{self}', state.selfNickname || 'Aku');
+    }
+
+    // --- Nickname & Dynamic Text Rendering ---
+    function applyNicknamesAndDate() {
+      const partner = state.partnerNickname || 'Sayang';
+      const self = state.selfNickname || 'Aku';
+
+      document.querySelectorAll('.nickname-target').forEach(el => {
+        el.textContent = partner;
+      });
+
+      document.getElementById('hero-couple-badge').textContent = `${self} & ${partner}`;
+      document.getElementById('footer-couple-name').textContent = `${self} & ${partner} • Momen Kita`;
+
+      const tipEl = document.getElementById('nickname-tip');
+      if (state.nicknameCustomized) {
+        tipEl.innerHTML = `
+          <span>Panggilan aktif: <strong class="text-blush">${self}</strong> &amp; <strong class="text-blush">${partner}</strong>.</span>
+          <button id="btn-tip-customize" class="shrink-0 rounded-full border border-blush/30 bg-maroon-900/60 px-3 py-1 text-blush hover:bg-maroon-800/70 transition cursor-pointer">
+            Ubah Panggilan
+          </button>
+        `;
+        document.getElementById('btn-tip-customize').addEventListener('click', openNicknameModal);
+      }
+
+      renderTimeline();
+      renderLetterParagraphs();
+      updateCounter();
+    }
+
+    // --- Real-Time Counter ---
+    function updateCounter() {
+      const start = new Date(`${state.startDate}T00:00:00`);
+      const now = new Date();
+      let diffMs = now - start;
+      if (isNaN(diffMs) || diffMs < 0) diffMs = 0;
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('cnt-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cnt-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cnt-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cnt-seconds').textContent = String(seconds).padStart(2, '0');
+
+      const formattedDate = isNaN(start.getTime())
+        ? state.startDate
+        : start.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('start-date-display').textContent = formattedDate;
+    }
+
+    // --- Timeline ---
+    function renderTimeline() {
+      const partner = state.partnerNickname || 'Sayang';
+      const self = state.selfNickname || 'Aku';
+      const items = [
+        {
+          step: '01 • Awal Mula',
+          title: 'Obrolan yang Nggak Mau Disudahin',
+          desc: `Dari basa-basi ringan sampai sadar kalau nyambung banget. Rasanya gampang banget ngobrol sama ${partner} tanpa harus jaim.`
+        },
+        {
+          step: '02 • Fase Nyaman',
+          title: 'Hadir di Hal-Hal Kecil',
+          desc: `Mulai hafal detail kecil, selera humor, sampai cara ${self} dan ${partner} saling nenangin pas hari lagi nggak ramah.`
+        },
+        {
+          step: '03 • Sekarang & Seterusnya',
+          title: 'Milih Satu Sama Lain Lagi',
+          desc: `Bukan cuma soal rasa yang menggebu, tapi keputusan sadar buat terus tumbuh dan bikin lebih banyak cerita bareng.`
+        }
+      ];
+
+      const container = document.getElementById('timeline-list');
+      container.innerHTML = items.map(item => `
+        <article class="glass-panel rounded-2xl p-6 transition hover:-translate-y-1">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-blush">${item.step}</span>
+          <h3 class="font-literary text-2xl text-cream mt-2 mb-2.5">${item.title}</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-muted">${item.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    // --- Photo Album ---
+    function createPlaceholderDataUrl(title, badge, gradientClasses) {
+      // Create a clean SVG data URL for default demo cards so it works offline & online
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4A0E1C"/>
+            <stop offset="55%" stop-color="#1B1115"/>
+            <stop offset="100%" stop-color="#090708"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#g)"/>
+        <circle cx="640" cy="130" r="150" fill="#8E1935" fill-opacity="0.18"/>
+        <circle cx="150" cy="490" r="180" fill="#B02244" fill-opacity="0.14"/>
+        <text x="56" y="88" fill="#E8B4BC" font-family="sans-serif" font-size="16" letter-spacing="4">${badge.toUpperCase()}</text>
+        <text x="56" y="485" fill="#F6ECEE" font-family="Georgia, serif" font-style="italic" font-size="38">${escapeXml(title)}</text>
+        <text x="56" y="525" fill="#A89499" font-family="sans-serif" font-size="16">Klik untuk memperbesar • Atau ganti dengan foto asli kalian</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPhotos() {
+      const grid = document.getElementById('photo-grid');
+      grid.innerHTML = state.photos.map((photo, idx) => {
+        const imgSrc = photo.dataUrl || createPlaceholderDataUrl(photo.title, photo.badge || `Foto #${idx + 1}`, photo.gradient || '');
+        return `
+          <article class="glass-panel group rounded-2xl overflow-hidden shadow-card flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-obsidian cursor-pointer" data-lightbox-idx="${idx}">
+              <img src="${imgSrc}" alt="${escapeXml(photo.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 rounded-full bg-obsidian/75 border border-blush/20 px-2.5 py-1 text-[10px] uppercase tracking-widest text-blush">
+                ${escapeXml(photo.date || 'Kenangan')}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-literary text-2xl text-cream">${escapeXml(photo.title)}</h3>
+                <p class="mt-1.5 font-literary italic text-base sm:text-lg text-blush/90 leading-snug">
+                  "${escapeXml(photo.caption)}"
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-blush/10 flex items-center justify-between text-xs">
+                <button data-lightbox-idx="${idx}" class="text-blush hover:underline cursor-pointer">Lihat Penuh ↗</button>
+                ${state.photos.length > 1 ? `<button data-delete-photo="${photo.id}" class="text-muted hover:text-rose-400 transition cursor-pointer">Hapus</button>` : '<span></span>'}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-lightbox-idx]').forEach(el => {
+        el.addEventListener('click', () => openLightbox(Number(el.dataset.lightboxIdx)));
+      });
+
+      grid.querySelectorAll('[data-delete-photo]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.deletePhoto;
+          state.photos = state.photos.filter(p => p.id !== id);
+          saveState();
+          renderPhotos();
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      const photo = state.photos[index];
+      if (!photo) return;
+      const imgSrc = photo.dataUrl || createPlaceholderDataUrl(photo.title, photo.badge || `Foto #${index + 1}`, '');
+      document.getElementById('lightbox-img').src = imgSrc;
+      document.getElementById('lightbox-title').textContent = photo.title;
+      document.getElementById('lightbox-date').textContent = photo.date || '';
+      document.getElementById('lightbox-caption').textContent = `"${photo.caption}"`;
+      const modal = document.getElementById('modal-lightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // --- Music Player (Web Audio API Ambient Synth) ---
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let audioCtx = null;
+    let noteTimer = null;
+    let noteStep = 0;
+
+    function playAmbientStep() {
+      if (!isPlaying) return;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      const notes = track.notes || [261.63, 329.63, 392.00, 493.88];
+      const freq = notes[noteStep % notes.length];
+      noteStep++;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 2.2);
+
+      noteTimer = setTimeout(playAmbientStep, 1600);
+    }
+
+    function setPlaying(play) {
+      isPlaying = play;
+      clearTimeout(noteTimer);
+      const playBtn = document.getElementById('btn-play-pause');
+      const vinyl = document.getElementById('vinyl-disc');
+
+      if (isPlaying) {
+        playBtn.textContent = '❚❚';
+        vinyl.classList.remove('vinyl-paused');
+        playAmbientStep();
+      } else {
+        playBtn.textContent = '▶';
+        vinyl.classList.add('vinyl-paused');
+      }
+      renderPlaylist();
+    }
+
+    function selectTrack(idx, autoPlay = true) {
+      currentTrackIndex = (idx + state.tracks.length) % state.tracks.length;
+      noteStep = 0;
+      const track = state.tracks[currentTrackIndex];
+      document.getElementById('current-track-title').textContent = track.title;
+      document.getElementById('current-track-artist').textContent = track.artist;
+      document.getElementById('current-track-quote').textContent = `"${track.quote}"`;
+      document.getElementById('vinyl-label').textContent = track.title;
+      if (autoPlay) {
+        setPlaying(true);
+      } else {
+        renderPlaylist();
+      }
+    }
+
+    function renderPlaylist() {
+      const container = document.getElementById('playlist-container');
+      container.innerHTML = state.tracks.map((track, idx) => {
+        const active = idx === currentTrackIndex;
+        return `
+          <button data-track-idx="${idx}" class="w-full text-left flex items-center justify-between gap-3 rounded-2xl px-4 py-3 border transition cursor-pointer ${
+            active
+              ? 'bg-maroon-900/65 border-blush/40 text-cream'
+              : 'bg-obsidian/65 border-blush/10 text-muted hover:border-blush/25 hover:text-cream'
+          }">
+            <div class="min-w-0">
+              <div class="text-sm font-medium truncate ${active ? 'text-blush' : 'text-cream'}">${escapeXml(track.title)}</div>
+              <div class="text-xs text-muted truncate">${escapeXml(track.artist)}</div>
+            </div>
+            <span class="text-xs shrink-0 ${active && isPlaying ? 'text-blush animate-pulse' : 'text-muted'}">
+              ${active && isPlaying ? '♪ Main' : active ? '● Dipilih' : '▶'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-track-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.trackIdx);
+          if (idx === currentTrackIndex) {
+            setPlaying(!isPlaying);
+          } else {
+            selectTrack(idx, true);
+          }
+        });
+      });
+    }
+
+    // --- Love Letter ---
+    function renderLetterParagraphs() {
+      const partner = state.partnerNickname || 'Sayang';
+      const self = state.selfNickname || 'Aku';
+      const paragraphs = [
+        `Jujur, kadang ${self} suka senyum sendiri pas mikirin gimana hal yang tadinya kelihatan biasa aja bisa berubah jadi tempat pulang paling nyaman—cuma karena ada ${partner}.`,
+        `Kita nggak harus selalu punya momen yang heboh atau mewah buat ngerasa cukup. Duduk diam, tukar cerita receh, atau saling nge-support di tengah hari yang lagi acak-acakan aja udah bikin semuanya terasa lebih ringan.`,
+        `Semoga ke depannya kita tetap saling jaga, nggak gengsi buat ngomong jujur, dan selalu punya ruang aman buat balik ke satu sama lain kapan pun dunia lagi berisik.`
+      ];
+
+      document.getElementById('letter-paragraphs').innerHTML = paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join('');
+    }
+
+    function syncLetterView() {
+      const sealed = document.getElementById('letter-sealed-view');
+      const opened = document.getElementById('letter-open-view');
+      if (state.letterOpen) {
+        sealed.classList.add('hidden');
+        opened.classList.remove('hidden');
+      } else {
+        opened.classList.add('hidden');
+        sealed.classList.remove('hidden');
+      }
+    }
+
+    // --- Time Capsules ---
+    function renderCapsules() {
+      const grid = document.getElementById('capsules-grid');
+      grid.innerHTML = state.capsules.map((cap, idx) => `
+        <button data-capsule-idx="${idx}" class="glass-panel rounded-2xl p-5 text-left transition hover:-translate-y-1 group cursor-pointer flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-blush/80">${escapeXml(cap.tag)}</span>
+            <h3 class="font-literary text-2xl text-cream mt-1.5 group-hover:text-blush transition">${escapeXml(cap.title)}</h3>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-xs text-blush">
+            <span>Buka pesan</span>
+            <span class="transition group-hover:translate-x-1">→</span>
+          </span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-capsule-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cap = state.capsules[Number(btn.dataset.capsuleIdx)];
+          if (!cap) return;
+          document.getElementById('capsule-modal-title').textContent = `${cap.tag} ${cap.title}`;
+          document.getElementById('capsule-modal-body').textContent = formatText(cap.bodyTemplate);
+          const modal = document.getElementById('modal-capsule');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+    }
+
+    // --- Bucket List ---
+    function renderBucketList() {
+      const listEl = document.getElementById('bucket-list');
+      const doneCount = state.bucketList.filter(i => i.done).length;
+      document.getElementById('bucket-progress-text').textContent = `${doneCount} / ${state.bucketList.length} Terwujud`;
+
+      listEl.innerHTML = state.bucketList.map(item => `
+        <li class="flex items-center justify-between gap-3 rounded-2xl bg-obsidian/75 border border-blush/10 px-4 py-3 transition hover:border-blush/25">
+          <label class="flex items-center gap-3 cursor-pointer flex-1 select-none">
+            <input type="checkbox" data-bucket-toggle="${item.id}" ${item.done ? 'checked' : ''} class="h-4 w-4 accent-maroon-500 rounded cursor-pointer" />
+            <span class="text-sm ${item.done ? 'line-through text-muted' : 'text-cream'}">${escapeXml(item.text)}</span>
+          </label>
+          <button data-bucket-delete="${item.id}" title="Hapus item" class="text-xs text-muted hover:text-rose-400 px-2 py-1 cursor-pointer">✕</button>
+        </li>
+      `).join('');
+
+      listEl.querySelectorAll('[data-bucket-toggle]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const target = state.bucketList.find(i => i.id === cb.dataset.bucketToggle);
+          if (target) {
+            target.done = cb.checked;
+            saveState();
+            renderBucketList();
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-bucket-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bucketList = state.bucketList.filter(i => i.id !== btn.dataset.bucketDelete);
+          saveState();
+          renderBucketList();
+        });
+      });
+    }
+
+    // --- Floating Hearts ---
+    let heartInterval = null;
+
+    function spawnHeart() {
+      if (!state.heartsEnabled) return;
+      const layer = document.getElementById('hearts-layer');
+      const heart = document.createElement('span');
+      const symbols = ['♥', '♡', '❤'];
+      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.className = 'floating-heart';
+
+      const size = 14 + Math.random() * 18;
+      const left = Math.random() * 96;
+      const duration = 7 + Math.random() * 6;
+
+      heart.style.fontSize = `${size}px`;
+      heart.style.left = `${left}%`;
+      heart.style.animationDuration = `${duration}s`;
+
+      layer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000 + 200);
+    }
+
+    function syncHeartsState() {
+      const label = document.getElementById('hearts-status-label');
+      const layer = document.getElementById('hearts-layer');
+      clearInterval(heartInterval);
+
+      if (state.heartsEnabled) {
+        label.textContent = 'Hati Aktif';
+        layer.style.display = 'block';
+        spawnHeart();
+        heartInterval = setInterval(spawnHeart, 1300);
+      } else {
+        label.textContent = 'Hati Off';
+        layer.innerHTML = '';
+        layer.style.display = 'none';
+      }
+    }
+
+    // --- Modal Controls ---
+    function openNicknameModal() {
+      document.getElementById('input-partner-nick').value = state.partnerNickname || '';
+      document.getElementById('input-self-nick').value = state.selfNickname || '';
+      document.getElementById('input-start-date').value = state.startDate || '2025-02-14';
+      const modal = document.getElementById('modal-nickname');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNicknameModal() {
+      const modal = document.getElementById('modal-nickname');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-open-nickname').addEventListener('click', openNicknameModal);
+    document.getElementById('btn-tip-customize').addEventListener('click', openNicknameModal);
+    document.getElementById('btn-close-nickname').addEventListener('click', closeNicknameModal);
+    document.getElementById('btn-cancel-nickname').addEventListener('click', closeNicknameModal);
+
+    document.querySelectorAll('.preset-nick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('input-partner-nick').value = btn.dataset.preset;
+      });
+    });
+
+    document.getElementById('form-nickname').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const partnerVal = document.getElementById('input-partner-nick').value.trim();
+      const selfVal = document.getElementById('input-self-nick').value.trim();
+      const dateVal = document.getElementById('input-start-date').value;
+
+      if (partnerVal) state.partnerNickname = partnerVal;
+      if (selfVal) state.selfNickname = selfVal;
+      if (dateVal) state.startDate = dateVal;
+      state.nicknameCustomized = true;
+
+      saveState();
+      applyNicknamesAndDate();
+      closeNicknameModal();
+    });
+
+    // Add Photo Modal
+    const photoModal = document.getElementById('modal-add-photo');
+    document.getElementById('btn-add-photo').addEventListener('click', () => {
+      photoModal.classList.remove('hidden');
+      photoModal.classList.add('flex');
+    });
+    const closePhotoModal = () => {
+      photoModal.classList.add('hidden');
+      photoModal.classList.remove('flex');
+      document.getElementById('form-add-photo').reset();
+    };
+    document.getElementById('btn-close-photo').addEventListener('click', closePhotoModal);
+    document.getElementById('btn-cancel-photo').addEventListener('click', closePhotoModal);
+
+    document.getElementById('form-add-photo').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('input-photo-file');
+      const title = document.getElementById('input-photo-title').value.trim();
+      const date = document.getElementById('input-photo-date').value.trim() || 'Momen Baru';
+      const caption = document.getElementById('input-photo-caption').value.trim();
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!file || !title || !caption) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photos.unshift({
+          id: `p_${Date.now()}`,
+          title,
+          date,
+          caption,
+          dataUrl: reader.result,
+          badge: `Momen #0${state.photos.length + 1}`
+        });
+        saveState();
+        renderPhotos();
+        closePhotoModal();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Lightbox close
+    const lightboxModal = document.getElementById('modal-lightbox');
+    const closeLightbox = () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    };
+    document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Capsule modal close
+    const capsuleModal = document.getElementById('modal-capsule');
+    const closeCapsule = () => {
+      capsuleModal.classList.add('hidden');
+      capsuleModal.classList.remove('flex');
+    };
+    document.getElementById('btn-close-capsule').addEventListener('click', closeCapsule);
+    document.getElementById('btn-done-capsule').addEventListener('click', closeCapsule);
+
+    // Letter seal toggle
+    document.getElementById('btn-break-seal').addEventListener('click', () => {
+      state.letterOpen = true;
+      saveState();
+      syncLetterView();
+    });
+    document.getElementById('btn-reseal-letter').addEventListener('click', () => {
+      state.letterOpen = false;
+      saveState();
+      syncLetterView();
+    });
+
+    // Music buttons
+    document.getElementById('btn-play-pause').addEventListener('click', () => setPlaying(!isPlaying));
+    document.getElementById('btn-prev-track').addEventListener('click', () => selectTrack(currentTrackIndex - 1, isPlaying));
+    document.getElementById('btn-next-track').addEventListener('click', () => selectTrack(currentTrackIndex + 1, isPlaying));
+
+    // Bucket form
+    document.getElementById('bucket-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('bucket-input');
+      const val = input.value.trim();
+      if (!val) return;
+      state.bucketList.unshift({
+        id: `b_${Date.now()}`,
+        text: val,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      renderBucketList();
+    });
+
+    // Hearts toggle button
+    document.getElementById('btn-toggle-hearts').addEventListener('click', () => {
+      state.heartsEnabled = !state.heartsEnabled;
+      saveState();
+      syncHeartsState();
+    });
+
+    // --- Initial Boot ---
+    applyNicknamesAndDate();
+    renderPhotos();
+    selectTrack(0, false);
+    renderPlaylist();
+    syncLetterView();
+    renderCapsules();
+    renderBucketList();
+    syncHeartsState();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
